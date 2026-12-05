@@ -1,0 +1,23 @@
+name: Check public demo
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify public HTTPS page and assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          demo_url='https://sarsa003.github.io/observatoire-dpe-demo'
+          curl --fail --silent --show-error --retry 3 "$demo_url/" -o /tmp/demo.html
+          grep -q 'Observatoire DPE' /tmp/demo.html
+          grep -q './demo-api.mjs' /tmp/demo.html
+          for asset in app.js style.css demo-api.mjs demo-engine.mjs; do
+            curl --fail --silent --show-error --retry 3 "$demo_url/$asset" -o "/tmp/$asset"
+            test -s "/tmp/$asset"
+            printf 'OK: %s\n' "$asset"
+          done
+          printf 'Public demo page and all assets responded successfully over HTTPS.\n'
