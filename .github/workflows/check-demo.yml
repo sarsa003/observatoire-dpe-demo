@@ -6,12 +6,19 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        demo_url:
+          - https://sarsa003.github.io/observatoire-dpe-demo
+          - https://gilded-selkie-2a2ed5.netlify.app
     steps:
       - name: Verify public HTTPS page and assets
         shell: bash
+        env:
+          DEMO_URL: ${{ matrix.demo_url }}
         run: |
           set -euo pipefail
-          demo_url='https://sarsa003.github.io/observatoire-dpe-demo'
+          demo_url="$DEMO_URL"
           curl --fail --silent --show-error --retry 3 "$demo_url/" -o /tmp/demo.html
           grep -q 'Observatoire DPE' /tmp/demo.html
           grep -q './demo-api.mjs' /tmp/demo.html
