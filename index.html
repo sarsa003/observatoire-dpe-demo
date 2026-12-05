@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Observatoire DPE · Démonstration</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Démonstration publique avec données fictives. Connexion : demo / demo."><link rel="stylesheet" href="./style.css"><script type="module" src="./demo-api.mjs"></script></head>
+<body>
+  <section id="auth" class="auth-shell"><div class="auth-card"><a class="brand" href="./">◉ observatoire.</a><p class="eyebrow">VEILLE PUBLIQUE · CAMEROUN</p><h1 id="auth-title">Chargement…</h1><p id="auth-description">Connexion à votre espace de veille.</p><form id="auth-form" hidden><label for="username">Identifiant</label><input id="username" name="username" autocomplete="username" minlength="3" maxlength="64" required><label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required><div id="setup-token-field" hidden><label for="setup-token">Jeton de configuration (hébergement distant)</label><input id="setup-token" type="password" autocomplete="off"></div><button class="primary" id="auth-submit">Se connecter</button></form><p id="auth-error" role="alert"></p><small>Paul Eric Djomgoue · DPE<br>Simulation publique · aucun accès aux données réelles</small></div></section>
+  <div id="application" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="Observatoire accueil"><span class="brand-mark">◉</span> observatoire<span class="brand-dot">.</span></a>
+      <div class="workspace"><div class="avatar">DPE</div><div><strong>Paul Eric Djomgoue</strong><small>Veille publique · Cameroun</small></div></div>
+      <p class="nav-label">ESPACE DE VEILLE</p>
+      <nav aria-label="Navigation principale">
+        <button data-view="overview" class="active"><span>▦</span> Vue d’ensemble</button>
+        <button data-view="mentions"><span>☷</span> Historique des mentions</button>
+        <button data-view="review"><span>◎</span> À vérifier <b id="review-count">0</b></button>
+        <button data-view="keywords"><span>#</span> Mots-clés</button>
+        <button data-view="sources"><span>⊞</span> Sources publiques</button>
+        <button data-view="jobs"><span>↻</span> Collecte et analyses</button>
+        <button data-view="settings"><span>⚙</span> Paramètres et clés API</button>
+        <button data-view="team" data-admin><span>♙</span> Équipe et journal</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span id="collection-status">Collecte désactivée</span><p>Démonstration · stockage dans ce navigateur</p><div class="profile"><span>ÉD</span><div id="profile-name"></div><button id="logout" class="text-button">Quitter</button></div></div>
+    </aside>
+    <main>
+      <header><div class="breadcrumb">Espace de veille <span>/</span> <b id="breadcrumb-title">Vue d’ensemble</b></div><span class="country">🇨🇲 Cameroun <span>·</span> FR</span></header>
+      <div class="demo-banner" id="connection-banner"></div>
+      <section class="page-heading"><div><p class="eyebrow">ÉCOUTER · COMPRENDRE · VÉRIFIER</p><h1 id="page-title">Votre veille, en un regard.</h1><p id="page-subtitle"></p></div><div class="actions"><button class="secondary" id="refresh">↻ Actualiser</button><button class="secondary" id="export">↓ Exporter CSV</button></div></section>
+      <div id="content" aria-live="polite"></div>
+      <footer><button class="text-button" id="reset-demo">Réinitialiser ma démonstration</button>Contenus publics · Ces résultats ne constituent pas un sondage.<span>Heure du Cameroun · UTC+1</span></footer>
+    </main>
+  </div>
+  <dialog id="detail-dialog"><div class="dialog-head"><h2 id="dialog-title">Détail de la mention</h2><button id="close-dialog" class="secondary">Fermer</button></div><div id="dialog-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body></html>
