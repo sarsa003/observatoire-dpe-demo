@@ -21,6 +21,16 @@ jobs:
           demo_url="$DEMO_URL"
           curl --fail --silent --show-error --retry 3 "$demo_url/" -o /tmp/demo.html
           grep -q 'Observatoire DPE' /tmp/demo.html
+          if [[ "$demo_url" == 'https://sarsa003.github.io/observatoire-dpe-demo' ]]; then
+            grep -q 'DÉMO CLIENT' /tmp/demo.html
+            grep -q 'const engine=createDemoEngine();' /tmp/demo.html
+            if grep -Eq '<script[^>]+src=|<link[^>]+stylesheet' /tmp/demo.html; then
+              printf 'Unexpected external asset dependency.\n'
+              exit 1
+            fi
+            printf 'Single-file in-memory demo served successfully over HTTPS.\n'
+            exit 0
+          fi
           grep -q './demo-api.mjs' /tmp/demo.html
           for asset in app.js style.css demo-api.mjs demo-engine.mjs; do
             curl --fail --silent --show-error --retry 3 -D /tmp/asset-headers "$demo_url/$asset" -o "/tmp/$asset"
